@@ -1,0 +1,27 @@
+dag_type: plain_text
+description: A workflow that prints 'hello' to the console and exits.
+name: execute_hello_command
+nodes:
+  create_hello_string:
+    agent: false
+    description: Return a string containing the word 'hello'.
+    name: create_hello_string
+    nodes_depended_on: []
+    nodes_dependent_on: []
+    prompt: return 'hello'
+  exit:
+    agent: false
+    description: Exit the program with a status code of 0.
+    name: exit
+    nodes_depended_on:
+    - print_hello_string
+    nodes_dependent_on: []
+    prompt: exit(0)
+  print_hello_string:
+    agent: false
+    description: Print the string containing 'hello' to the console.
+    name: print_hello_string
+    nodes_depended_on:
+    - create_hello_string
+    nodes_dependent_on: []
+    prompt: print(output of create_hello_string)
